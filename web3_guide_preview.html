@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f0e5">
+  <title>Web3Academy — یادگیری Web3 قدم به قدم</title>
+  <meta name="description" content="راهنمای رایگان و تصویری مفاهیم Web3، بلاک‌چین، کریپتو، قراردادهای هوشمند، DeFi و امنیت به فارسی.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>:root {
+  --ink: #171713;
+  --paper: #f6f0e5;
+  --card: #fffaf0;
+  --line: #d9cfbd;
+  --yellow: #e2a51d;
+  --yellow-soft: #f6e5b6;
+  --blue: #3b82f6;
+  --max: 1180px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', 'Vazirmatn', sans-serif; line-height: 1.7; }
+a { color: var(--blue); text-decoration: none; }
+.wrap { width: min(var(--max), calc(100% - 32px)); margin: auto; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 800; font-size: 1.4rem; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--yellow); }
+.navlinks { display: flex; gap: 16px; }
+.navlinks a { font-weight: 600; font-size: .9rem; color: var(--ink); }
+.hero { padding: 80px 0 60px; text-align: center; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.05em; line-height: 1.1; margin-bottom: 20px; }
+.hero p { font-size: 1.2rem; color: #555; max-width: 700px; margin: 0 auto; }
+.hero .badge { display: inline-block; background: var(--yellow-soft); color: #725000; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .85rem; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; padding: 40px 0 80px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: 0 6px 0 #e2d8c6; transition: .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 0 #d8cbb5; }
+.card .thumb { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--line); }
+.card .body { padding: 24px; }
+.card .tags { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tag { font-size: .75rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #e8e0d2; }
+.tag.beginner { background: #dcfce7; color: #166534; }
+.tag.web3 { background: var(--yellow-soft); color: #725000; }
+.tag.blockchain { background: #e0e7ff; color: #3730a3; }
+.card h3 { font-size: 1.4rem; margin-bottom: 8px; line-height: 1.3; }
+.card p { color: #666; font-size: .95rem; }
+.card .open { display: block; margin-top: 16px; font-weight: 800; color: #936700; }
+.guide { max-width: 800px; margin: 0 auto; padding: 60px 20px 100px; }
+.guide h1 { font-size: 2.8rem; letter-spacing: -.04em; margin-bottom: 12px; }
+.guide .meta { color: #888; margin-bottom: 40px; font-size: .9rem; }
+.guide h2 { font-size: 1.8rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.guide h3 { font-size: 1.3rem; margin: 32px 0 12px; }
+.guide p { margin-bottom: 16px; font-size: 1.05rem; }
+.guide ul, .guide ol { margin: 12px 0 20px 24px; }
+.guide li { margin-bottom: 8px; font-size: 1.02rem; }
+.guide code { background: #e8e0d2; padding: 2px 8px; border-radius: 6px; font-size: .9rem; }
+.guide pre { background: var(--ink); color: #f6f0e5; padding: 20px; border-radius: 12px; overflow-x: auto; margin: 16px 0; }
+.guide pre code { background: transparent; color: inherit; padding: 0; }
+.guide .tip { background: var(--yellow-soft); border-left: 4px solid var(--yellow); padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; }
+.guide .warning { background: #fee2e2; border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; }
+.guide .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: var(--yellow); color: var(--ink); border-radius: 50%; font-weight: 800; font-size: 1rem; margin-right: 10px; }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); margin-bottom: 30px; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 999px; transition: .2s; }
+.back-btn:hover { background: var(--yellow); }
+.footer { background: var(--ink); color: var(--paper); padding: 40px 0; margin-top: 60px; }
+.about { background: var(--ink); color: var(--paper); padding: 64px 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.about h2 { font-size: 1.9rem; letter-spacing: -.02em; margin-bottom: 14px; color: #fff; }
+.about p { color: #cfc6b8; line-height: 1.8; }
+.footer .inner { display: flex; justify-content: space-between; align-items: center; }
+.footer .brand-f { font-size: 1.3rem; font-weight: 800; }
+.footer .brand-f span { color: var(--yellow); }
+.footer p { color: #a9a297; font-size: .85rem; }
+@media (max-width: 740px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.2rem; } .about-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <nav class="wrap nav">
+    <a class="brand" href="./">Web3<span>Academy</span></a>
+    <div class="navlinks">
+      <a href="#library">فصل‌ها</a>
+      <a href="#about">درباره</a>
+    </div>
+  </nav>
+
+  <header class="wrap hero">
+    <span class="badge">یادگیری رایگان و قدم‌به‌قدم</span>
+    <h1>وب ۳ رو از صفر<br>یاد بگیر</h1>
+    <p>راهنمای فارسی و تصویری مفاهیم Web3، بلاک‌چین، کریپتو، قراردادهای هوشمند، دیفای و امنیت — برای مبتدی‌ها تا حرفه‌ای‌ها.</p>
+  </header>
+
+  <main id="library" class="wrap">
+    <div class="grid">
+      <a class="card" href="articles/web3-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag web3">Web3</span></div>
+          <h3>فصل ۱ · وب‌۳ چیست؟</h3>
+          <p>از وب ۱ تا وب ۳؛ چرا وب غیرمتمرکز مهم شد و چه تفاوتی با اینترنت امروز دارد.</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="articles/blockchain-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag blockchain">بلاک‌چین</span></div>
+          <h3>فصل ۲ · بلاک‌چین</h3>
+          <p>بلاک‌چین چطور کار می‌کند؟ بلاک، هش، اجماع و چرا به آن «دفتر کل توزیع‌شده» می‌گویند.</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="articles/crypto-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag web3">کریپتو</span></div>
+          <h3>فصل ۳ · ارز دیجیتال</h3>
+          <p>بیت‌کوین، اتریوم، کیف پول‌ها، کلید خصوصی و عمومی — همه‌چیز درباره دارایی دیجیتال.</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="articles/smart-contracts-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag blockchain">قرارداد هوشمند</span></div>
+          <h3>فصل ۴ · قرارداد هوشمند</h3>
+          <p>قراردادهای هوشمند چیست؟ اتریوم، سالیدیتی و چطور کد جای واسطه را می‌گیرد.</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="articles/defi-nft-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag web3">DeFi</span><span class="tag blockchain">NFT</span></div>
+          <h3>فصل ۵ · دیفای و NFT</h3>
+          <p>امور مالی غیرمتمرکز (DeFi)، استخرهای نقدینگی و توکن‌های غیرقابل‌تعویض (NFT).</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+
+      <a class="card" href="articles/security-fa.html">
+        <div class="body">
+          <div class="tags"><span class="tag beginner">مبتدی</span><span class="tag web3">امنیت</span></div>
+          <h3>فصل ۶ · امنیت در Web3</h3>
+          <p>کلمات بازیابی، جلوگیری از کلاهبرداری و فیشینگ، و عادت‌های امنیتی ضروری.</p>
+          <span class="open">شروع فصل ←</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>درباره این راهنما</h2>
+        <p>وب‌۳ اکی‌ادمی یک پروژه آموزشی رایگان است تا مفاهیم پیچیده غیرمتمرکزسازی را به زبان ساده و فارسی توضیح دهد. هر فصل مثل صفحه یک کتاب طراحی شده تا ساده، منظم و بدون حاشیه بخوانید.</p>
+      </div>
+      <div>
+        <h2>چطور بخوانم؟</h2>
+        <p>از فصل ۱ شروع کنید و به ترتیب جلو بروید. هر فصل مستقل است ولی پیشنهاد می‌کنیم ترتیب را رعایت کنید تا پایه‌تان محکم شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap inner">
+      <div><span class="brand-f">Web3<span>Academy</span></span><p>یادگیری Web3، به زبان ساده.</p></div>
+      <p>ساخته‌شده برای شما © ۲۰۲۶</p>
+    </div>
+  </footer>
+</body>
+</html>
