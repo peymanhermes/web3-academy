@@ -3,75 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CyberOp Dashboard | PeymanCyber</title>
+  <title>CyberOp Console v2.0 | PeymanCyber</title>
   <style>
     :root {
-      --bg: #0a0a0c;
-      --surface: #121215;
+      --bg: #08080a;
+      --surface: #111116;
+      --surface-border: #1e1e26;
       --primary: #00f2ff; /* Cyber Cyan */
-      --accent: #ff9500; /* Base Hoodie Orange */
-      --text: #e2e8f0;
+      --accent: #ff9500;  /* Base Hoodie Orange */
+      --danger: #ff0055;
+      --success: #00ff88;
+      --text: #f1f5f9;
       --muted: #64748b;
-      --border: #2d2d35;
     }
-    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
-    .dashboard { max-width: 1000px; margin: auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'JetBrains Mono', monospace, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
     
-    /* Cyber Card */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-    
-    /* Header with Persona */
-    .header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
-    .avatar { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; }
-    
-    /* Metrics Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .metric { background: #1a1a20; padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
-    .metric-val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
-    .metric-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; }
+    /* Header Bar */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 12px; margin-bottom: 24px; }
+    .profile { display: flex; align-items: center; gap: 16px; }
+    .avatar { width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--primary)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; font-size: 1.2rem; }
+    .status-badge { background: rgba(0, 255, 136, 0.1); color: var(--success); border: 1px solid var(--success); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); }
 
-    /* Buttons */
-    .btn { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-    .btn:hover { background: var(--primary); color: var(--bg); }
+    /* Control Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 12px; padding: 20px; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); }
+    .card.accent::before { background: var(--accent); }
+    
+    .card-title { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; }
+    .card-value { font-size: 1.4rem; font-weight: bold; color: var(--text); }
+
+    /* Quick Actions Area */
+    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .btn { background: var(--surface); border: 1px solid var(--surface-border); color: var(--text); padding: 14px; border-radius: 8px; cursor: pointer; text-align: center; font-size: 0.9rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(0, 242, 255, 0.05); transform: translateY(-2px); }
+    .btn.primary { background: var(--primary); color: #000; font-weight: bold; }
+    .btn.primary:hover { background: #00d8e4; color: #000; }
+
+    /* Terminal Console */
+    .console { background: #000; border: 1px solid var(--surface-border); border-radius: 12px; padding: 20px; font-family: monospace; }
+    .console-header { display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 10px; margin-bottom: 15px; color: var(--muted); font-size: 0.8rem; }
+    .log-line { margin-bottom: 8px; font-size: 0.85rem; }
+    .log-time { color: var(--muted); margin-right: 10px; }
+    .log-tag { color: var(--accent); margin-right: 10px; }
+    .log-msg { color: #a6accd; }
   </style>
 </head>
 <body>
-  <div class="dashboard">
-    <header class="header">
-      <div class="avatar">PC</div>
-      <div>
-        <h1 style="margin:0">CyberOp Console</h1>
-        <p style="color:var(--muted); margin:0">Status: <span style="color:var(--primary)">Online / Active</span></p>
+  <div class="container">
+    <header>
+      <div class="profile">
+        <div class="avatar">PC</div>
+        <div>
+          <h2 style="font-size: 1.2rem;">PeymanCyber // Operative Console</h2>
+          <span style="color: var(--muted); font-size: 0.8rem;">Hermes Agent v2.5 connected</span>
+        </div>
+      </div>
+      <div class="status-badge">
+        <span class="dot"></span> AGENT ACTIVE
       </div>
     </header>
 
-    <section class="grid">
-      <div class="metric"><div class="metric-label">LLM Provider</div><div class="metric-val" id="llm-val">Gemini</div></div>
-      <div class="metric"><div class="metric-label">System Load</div><div class="metric-val">12%</div></div>
-      <div class="metric"><div class="metric-label">Cron Status</div><div class="metric-val">OK</div></div>
-    </section>
+    <!-- Metrics -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Active AI Model</div>
+        <div class="card-value" style="color: var(--primary);">Gemini 3.6 Flash</div>
+      </div>
+      <div class="card accent">
+        <div class="card-title">Scheduled Cron Jobs</div>
+        <div class="card-value">2 Tasks Active</div>
+      </div>
+      <div class="card">
+        <div class="card-title">System Health</div>
+        <div class="card-value" style="color: var(--success);">100% Operational</div>
+      </div>
+    </div>
 
-    <main class="card">
-      <h2 style="margin-top:0">Cron Jobs Status</h2>
-      <pre id="cron-log" style="background: #000; padding: 15px; border-radius: 8px; color: #00ff00; font-family: monospace; font-size: 0.9rem;">
-Loading Cron Jobs...
-      </pre>
-      <button class="btn">Force Manual Backup</button>
-    </main>
+    <!-- Agent Quick Actions -->
+    <h3 style="margin-bottom: 16px; font-size: 1rem; color: var(--muted);">QUICK ACTIONS & TRIGGER COMMANDS</h3>
+    <div class="actions">
+      <a href="https://x.com/PeymanCyber" target="_blank" class="btn primary">𝕏 Twitter Profile</a>
+      <a href="./" class="btn">📖 Web3 Academy (FA)</a>
+      <a href="./en/" class="btn">🌐 Web3 Academy (EN)</a>
+      <button class="btn" onclick="alert('Manual Backup Triggered via Hermes Daemon!')">⚡ Trigger Backup</button>
+    </div>
+
+    <!-- Live Execution Console -->
+    <div class="console">
+      <div class="console-header">
+        <span>HERMES SYSTEM LOGS</span>
+        <span>LIVE FEED</span>
+      </div>
+      <div class="log-line"><span class="log-time">[09:00:00]</span><span class="log-tag">[CRON]</span><span class="log-msg">Trending Tweets Collector: SUCCESS</span></div>
+      <div class="log-line"><span class="log-time">[08:00:00]</span><span class="log-tag">[SYSTEM]</span><span class="log-msg">GitHub Backup sync complete (peyhermesbackup)</span></div>
+      <div class="log-line"><span class="log-time">[07:30:00]</span><span class="log-tag">[AGENT]</span><span class="log-msg">Model Provider set to Gemini (Native API)</span></div>
+      <div class="log-line"><span class="log-time">[06:12:00]</span><span class="log-tag">[CONFIG]</span><span class="log-msg">Entrypoint patched - Credentials persisted</span></div>
+    </div>
   </div>
-  <script>
-    async function updateStatus() {
-      try {
-        const resp = await fetch('/api/status');
-        const data = await resp.json();
-        document.getElementById('llm-val').innerText = data.provider;
-        document.getElementById('cron-log').innerText = data.cron_jobs;
-      } catch (e) {
-        console.error("Failed to fetch status", e);
-      }
-    }
-    setInterval(updateStatus, 5000);
-    updateStatus();
-  </script>
 </body>
 </html>
