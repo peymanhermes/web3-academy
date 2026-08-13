@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chapter 4: Smart Contracts — Web3 Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="guide">
+    <a href="../" class="back-btn">← Back to Curriculum</a>
+    <h1>Chapter 4: Smart Contracts</h1>
+    <p class="meta">Code that replaces lawyers and banks.</p>
+    
+    <h2>What is a Smart Contract?</h2>
+    <p>A smart contract is a self-executing contract with the terms of the agreement between buyer and seller being directly written into lines of code. It lives and runs on a blockchain like Ethereum.</p>
+
+    <h2>The Ethereum Virtual Machine (EVM)</h2>
+    <p>Think of Ethereum as a global, decentralized computer. The EVM is the "operating system" that executes smart contracts across thousands of nodes simultaneously.</p>
+
+    <h2>Solidity</h2>
+    <p>The primary programming language for Ethereum. It allows developers to create decentralized applications (dApps).</p>
+    <pre><code>// Simple Token Transfer Logic
+function transfer(address to, uint amount) public {
+    require(balances[msg.sender] >= amount, "Balance too low");
+    balances[msg.sender] -= amount;
+    balances[to] += amount;
+}</code></pre>
+
+    <div class="tip"><strong>Fact:</strong> Smart contracts are autonomous. Once deployed, they do not need an administrator to trigger actions.</div>
+  </div>
+</body>
+</html>
