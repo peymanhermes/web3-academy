@@ -9,44 +9,44 @@
   <div class="guide">
     <a href="../" class="back-btn">← Back to Curriculum</a>
     <h1>Chapter 4: Smart Contracts</h1>
-    <p class="meta">Logic that executes automatically without a trusted middleman.</p>
+    <p class="meta">Programming trust into the heart of the network.</p>
     
-    <h2>1. The Concept: "Code is Law"</h2>
-    <p>A smart contract is an immutable, programmatic agreement stored on the blockchain. Once the conditions programmed into the contract are met, it triggers specific actions—all without an intermediary like an escrow company, a lawyer, or a bank.</p>
+    <h2>1. What is a Smart Contract?</h2>
+    <p>A smart contract is a self-executing agreement with the terms written directly into code. They are stored on a public, decentralized blockchain, making them <strong>immutable</strong> and <strong>transparent</strong>. Once deployed, no one—not even the creator—can alter the logic.</p>
 
-    <h2>2. Ethereum & the Virtual Machine (EVM)</h2>
-    <p>Ethereum introduced the concept of a "World Computer." The <strong>EVM</strong> is the state-execution environment that runs smart contracts. It’s deterministic — if the same input is fed to the same code on any node, it will produce the exact same result, ensuring global agreement.</p>
+    <h2>2. The World Computer: Ethereum Virtual Machine (EVM)</h2>
+    <p>Ethereum acts like a globally distributed, decentralized computer. The <strong>EVM (Ethereum Virtual Machine)</strong> is the "runtime" that processes these contracts. When you interact with a dApp, you are essentially calling functions on a smart contract running in the EVM.</p>
+
+    <h2>3. Solidity: The Language of Web3</h2>
+    <p>Solidity is the most popular language for writing Ethereum smart contracts. It is statically typed and looks similar to JavaScript or C++, but designed specifically for financial security.</p>
     
-    <h2>3. The Language: Solidity</h2>
-    <p>Solidity is the primary language used to write EVM-compatible contracts. It is statically typed, similar to C++ or JavaScript, specifically designed to handle financial state transitions.</p>
-    
-    <h3>Example: A Simple Escrow Contract</h3>
-    <pre><code>contract Escrow {
+    <pre><code>// Simple Escrow Contract
+contract Escrow {
     address public buyer;
     address public seller;
-    uint public amount;
+    uint public price;
 
     constructor(address _seller) payable {
         buyer = msg.sender;
         seller = _seller;
-        amount = msg.value;
+        price = msg.value;
     }
 
-    function releaseFunds() public {
+    function complete() public {
         require(msg.sender == buyer);
-        payable(seller).transfer(amount);
+        payable(seller).transfer(price);
     }
 }</code></pre>
 
     <h2>4. The Lifecycle of a Smart Contract</h2>
-    <ol>
-      <li><strong>Development:</strong> Coding and rigorous unit testing (using tools like Hardhat or Foundry).</li>
-      <li><strong>Auditing:</strong> Security experts review code for bugs (reentrancy, buffer overflows). This is crucial because code is immutable.</li>
-      <li><strong>Deployment:</strong> Code is compiled into Bytecode and published to the blockchain. This costs "Gas" (transaction fee).</li>
-      <li><strong>Interaction:</strong> Users call functions, and the blockchain updates its state.</li>
-    </ol>
+    <ul>
+      <li><strong>Development:</strong> Coding and unit testing using frameworks like Foundry or Hardhat.</li>
+      <li><strong>Auditing:</strong> A mandatory process where security firms check for vulnerabilities like <em>Reentrancy</em> or <em>Integer Overflow</em>.</li>
+      <li><strong>Deployment:</strong> Publishing the bytecode to the blockchain. This transaction requires "Gas" (payment to miners/validators).</li>
+      <li><strong>Interaction:</strong> Users or other smart contracts trigger functions by sending transactions.</li>
+    </ul>
 
-    <div class="warning"><strong>The Immutability Trap:</strong> Once a contract is deployed, you cannot "patch" it like a mobile app. If there is a bug, funds can be drained permanently. This is why "Audit" is the most important word in Web3 development.</div>
+    <div class="warning"><strong>The Immutability Trap:</strong> Because contracts are immutable, a single bug in production can lead to the permanent loss of all funds locked within that contract. This is why "Audit" is the most important word in Web3 development.</div>
   </div>
 </body>
 </html>
