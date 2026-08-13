@@ -9,22 +9,46 @@
   <div class="guide">
     <a href="../" class="back-btn">← Back to Curriculum</a>
     <h1>Chapter 3: Cryptocurrencies</h1>
-    <p class="meta">Understanding BTC, ETH, wallets, and digital ownership mechanics.</p>
+    <p class="meta">Digital money, wallets, key management, and the economics of tokenized assets.</p>
     
-    <h2>Digital Scarcity</h2>
-    <p>Before Bitcoin, digital files could be copied infinitely. Cryptocurrency introduced "absolute scarcity" to the digital realm, making digital money possible.</p>
+    <h2>1. What Problem Does Cryptocurrency Solve?</h2>
+    <p>Before Bitcoin, the internet had no native form of money. Every online payment required a bank, credit card company, or payment processor (PayPal, Stripe) as a trusted middleman. These institutions took fees (often 2–5% per transaction), could reverse transactions (chargebacks), and required personal identification (KYC). Bitcoin solved all three simultaneously.</p>
 
-    <h2>Private vs Public Keys</h2>
-    <p>Managing crypto involves two types of keys:</p>
+    <h2>2. Bitcoin vs Ethereum: The Two Pillars</h2>
+    
+    <h3>Bitcoin (Digital Gold)</h3>
+    <p>Created by the pseudonymous Satoshi Nakamoto in 2009, Bitcoin was the first successful implementation of a decentralized digital cash system. It has a fixed supply cap of 21 million coins, making it inherently deflationary and is commonly referred to as "digital gold." Its primary use case is <strong>store of value</strong>.</p>
+
+    <h3>Ethereum (World Computer)</h3>
+    <p>Launched in 2015 by Vitalik Buterin, Ethereum expanded on Bitcoin's innovation by adding a <strong>Turing-complete scripting language</strong> (Solidity). This allowed developers to build programmable applications (smart contracts) directly on the blockchain. ETH is the native currency used to pay for computational transactions ("gas fees").</p>
+
+    <h2>3. Wallets: Your Gateway to Web3</h2>
+    <p>A crypto wallet does not actually "store" your funds. It stores your <strong>private keys</strong>, which are the cryptographic proof that you own your assets. The assets themselves live on the blockchain.</p>
+
+    <h3>Hot Wallets (Connected to Internet)</h3>
+    <p>MetaMask, Phantom, Coinbase Wallet. Convenient but vulnerable to online attacks. Best for small amounts and daily transactions.</p>
+
+    <h3>Cold Wallets (Hardware, Offline)</h3>
+    <p>Ledger, Trezor. Store private keys on physical devices disconnected from the internet. Near-impenetrable to hackers. Recommended for storing significant wealth.</p>
+
+    <h2>4. Public Keys, Private Keys, and Seed Phrases</h2>
     <ul>
-      <li><strong>Public Key:</strong> Your "Account Number." You share this with others to receive funds.</li>
-      <li><strong>Private Key:</strong> Your "Digital Signature/Password." Whoever has this key owns the funds. Never share it.</li>
+      <li><strong>Public Key:</strong> Derivable from your private key. Functions like an email address — you share it to receive funds. Safe to share publicly.</li>
+      <li><strong>Private Key:</strong> A 64-character hexadecimal string (256 bits). This is literally the key to your funds. Anyone who has it can transfer all your assets. Must be guarded like your life.</li>
+      <li><strong>Seed Phrase (Mnemonic):</strong> A human-readable backup of 12 or 24 words that regenerates your private key. Write it down on paper, laminate it, store in a bank vault. Never store digitally.</li>
     </ul>
 
-    <h2>Seed Phrases</h2>
-    <p>A mnemonic series of 12 or 24 words that acts as a master key to your entire wallet. If you lose your phone or hardware wallet, you can reconstruct your keys using this phrase.</p>
+    <h2>5. Layer 1 vs Layer 2: The Scaling Problem</h2>
+    <p>Blockchains like Ethereum can only process a limited number of transactions per second (TPS). This is called the "Trilemma" — decentralization, security, and scalability cannot all be maximized simultaneously.</p>
+    <ul>
+      <li><strong>Layer 1:</strong> The base blockchain itself (Ethereum Mainnet, Bitcoin). Every node processes every transaction. Highly secure and decentralized, but slow.</li>
+      <li><strong>Layer 2:</strong> Solutions built on top of L1 to increase speed. For example, Base (by Coinbase) on Ethereum. Transactions happen on L2, settled to L1. Same security, higher speed.</li>
+    </ul>
 
-    <div class="warning"><strong>Self-Custody Rule:</strong> Not your keys, not your coins. If you keep your money on an exchange, you don't truly own it.</div>
+    <h2>6. Stablecoins: The Bridge Between Crypto and Traditional Finance</h2>
+    <p>Stablecoins (like USDC, USDT, DAI) are cryptocurrencies pegged 1:1 to a fiat currency (usually USD). They provide the stability of traditional money with the speed and programmability of crypto. USDC is backed by Dollar-denominated reserves and is fully redeemable 1-to-1.</p>
+
+    <div class="warning"><strong>The Ultimate Rule:</strong> <em>Not your keys, not your coins.</em> If you don't hold your private keys, you don't truly own your crypto. The collapse of FTX (2022) demonstrated this: customers who trusted the exchange lost everything when it filed for bankruptcy. Only you are your own bank in Web3.</div>
   </div>
 </body>
 </html>

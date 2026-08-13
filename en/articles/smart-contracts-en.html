@@ -9,24 +9,44 @@
   <div class="guide">
     <a href="../" class="back-btn">← Back to Curriculum</a>
     <h1>Chapter 4: Smart Contracts</h1>
-    <p class="meta">Code that replaces lawyers and banks.</p>
+    <p class="meta">Logic that executes automatically without a trusted middleman.</p>
     
-    <h2>What is a Smart Contract?</h2>
-    <p>A smart contract is a self-executing contract with the terms of the agreement between buyer and seller being directly written into lines of code. It lives and runs on a blockchain like Ethereum.</p>
+    <h2>1. The Concept: "Code is Law"</h2>
+    <p>A smart contract is an immutable, programmatic agreement stored on the blockchain. Once the conditions programmed into the contract are met, it triggers specific actions—all without an intermediary like an escrow company, a lawyer, or a bank.</p>
 
-    <h2>The Ethereum Virtual Machine (EVM)</h2>
-    <p>Think of Ethereum as a global, decentralized computer. The EVM is the "operating system" that executes smart contracts across thousands of nodes simultaneously.</p>
+    <h2>2. Ethereum & the Virtual Machine (EVM)</h2>
+    <p>Ethereum introduced the concept of a "World Computer." The <strong>EVM</strong> is the state-execution environment that runs smart contracts. It’s deterministic — if the same input is fed to the same code on any node, it will produce the exact same result, ensuring global agreement.</p>
+    
+    <h2>3. The Language: Solidity</h2>
+    <p>Solidity is the primary language used to write EVM-compatible contracts. It is statically typed, similar to C++ or JavaScript, specifically designed to handle financial state transitions.</p>
+    
+    <h3>Example: A Simple Escrow Contract</h3>
+    <pre><code>contract Escrow {
+    address public buyer;
+    address public seller;
+    uint public amount;
 
-    <h2>Solidity</h2>
-    <p>The primary programming language for Ethereum. It allows developers to create decentralized applications (dApps).</p>
-    <pre><code>// Simple Token Transfer Logic
-function transfer(address to, uint amount) public {
-    require(balances[msg.sender] >= amount, "Balance too low");
-    balances[msg.sender] -= amount;
-    balances[to] += amount;
+    constructor(address _seller) payable {
+        buyer = msg.sender;
+        seller = _seller;
+        amount = msg.value;
+    }
+
+    function releaseFunds() public {
+        require(msg.sender == buyer);
+        payable(seller).transfer(amount);
+    }
 }</code></pre>
 
-    <div class="tip"><strong>Fact:</strong> Smart contracts are autonomous. Once deployed, they do not need an administrator to trigger actions.</div>
+    <h2>4. The Lifecycle of a Smart Contract</h2>
+    <ol>
+      <li><strong>Development:</strong> Coding and rigorous unit testing (using tools like Hardhat or Foundry).</li>
+      <li><strong>Auditing:</strong> Security experts review code for bugs (reentrancy, buffer overflows). This is crucial because code is immutable.</li>
+      <li><strong>Deployment:</strong> Code is compiled into Bytecode and published to the blockchain. This costs "Gas" (transaction fee).</li>
+      <li><strong>Interaction:</strong> Users call functions, and the blockchain updates its state.</li>
+    </ol>
+
+    <div class="warning"><strong>The Immutability Trap:</strong> Once a contract is deployed, you cannot "patch" it like a mobile app. If there is a bug, funds can be drained permanently. This is why "Audit" is the most important word in Web3 development.</div>
   </div>
 </body>
 </html>
